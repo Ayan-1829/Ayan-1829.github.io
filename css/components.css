@@ -24,13 +24,6 @@ section {
   line-height: 1.2;
   transition: font-family 0.4s, color var(--theme-transition);
 }
-/* The heading glows briefly when the nav data flow reaches it (index.html) */
-.section-title.flow-arrive { animation: flow-arrive 1.2s ease-out; }
-@keyframes flow-arrive {
-  0%   { text-shadow: 0 0 0 transparent; }
-  30%  { text-shadow: 0 0 18px var(--accent), 0 0 4px var(--accent); }
-  100% { text-shadow: 0 0 0 transparent; }
-}
 
 body.art-mode .section-title {
   font-family: var(--font-hand);
@@ -214,7 +207,7 @@ body.art-mode .timeline-role { font-family: var(--font-hand); font-size: 1.4rem;
   position: relative;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   transition: transform var(--hover-transition), box-shadow var(--hover-transition);
 }
@@ -623,7 +616,7 @@ body.art-mode .course-modal-title { font-family: var(--font-hand); font-size: 2r
 .course-modal-section h3 { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
 
 .course-topics-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.5rem; }
-.course-topics-list li { font-size: 1rem; color: var(--text); padding: 0.5rem 0.8rem; background: var(--card); border: 1px solid var(--border); border-radius: 6px; transition: background var(--theme-transition), border-color var(--theme-transition), color var(--theme-transition); }
+.course-topics-list li { font-size: 1rem; color: var(--text); padding: 0.5rem 0.8rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); transition: background var(--theme-transition), border-color var(--theme-transition), color var(--theme-transition); }
 .course-topics-list li::before { content: ''; }
 
 .course-links-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -771,7 +764,7 @@ body.art-mode .uni-group-name {
 .topic-item {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-card);
   padding: 0.7rem 1rem;
   transition: background var(--theme-transition), border-color var(--theme-transition);
 }
@@ -1428,7 +1421,7 @@ img,
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   text-decoration: none;
   transition: border-color var(--hover-transition), background var(--hover-transition), transform var(--hover-transition);
@@ -1509,7 +1502,7 @@ img,
   flex-direction: column;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   text-decoration: none;
   transition: border-color var(--hover-transition), transform var(--hover-transition), box-shadow var(--hover-transition);

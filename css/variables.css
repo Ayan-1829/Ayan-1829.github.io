@@ -45,7 +45,7 @@
   /* ── Spacing ──────────────────────────────── */
   --section-pad:    5rem 3rem;
   --card-pad:       2rem;
-  --radius-card:    10px;
+  --radius-card:    0;   /* sharp corners on every card */
   --radius-pill:    50px;
 
   /* ── Transitions ──────────────────────────── */
