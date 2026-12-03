@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Artificial Intelligence logo">
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="#A2243F"/>
+  <path d="M32 15 L18 32 M32 15 L46 32 M18 32 L12 49 M18 32 L26 49 M46 32 L40 49 M46 32 L53 49" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M32 15 L46 32 L40 49" stroke="#4FD1C5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="32" cy="15" r="6" fill="#FFFFFF"/>
+  <circle cx="18" cy="32" r="5" fill="#FFFFFF" opacity=".85"/><circle cx="46" cy="32" r="5.5" fill="#4FD1C5"/>
+  <circle cx="12" cy="49" r="4" fill="#FFFFFF" opacity=".7"/><circle cx="26" cy="49" r="4" fill="#FFFFFF" opacity=".7"/>
+  <circle cx="40" cy="49" r="6" fill="#4FD1C5"/><circle cx="53" cy="49" r="4" fill="#FFFFFF" opacity=".7"/>
+  <circle cx="40" cy="49" r="2.4" fill="#A2243F"/>
+</svg>
