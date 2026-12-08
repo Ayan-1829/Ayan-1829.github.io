@@ -1549,3 +1549,9 @@ img,
 @media (prefers-reduced-motion: reduce) {
   .cm-mini:hover, .cm-card:hover { transform: none; }
 }
+
+/* ---- "new" dot (js/newdots.js): small red circle on a new update until it has been seen ---- */
+.new-dot{display:inline-block;width:8px;height:8px;margin-left:.45em;border-radius:50%;background:#E5322D;
+  box-shadow:0 0 0 2px var(--card, var(--bg, #fff));vertical-align:.18em;flex:none}
+@media (prefers-reduced-motion:no-preference){.card-title>.new-dot{animation:new-dot-pulse 2s ease-out 1s 3}}
+@keyframes new-dot-pulse{0%{box-shadow:0 0 0 2px var(--card,var(--bg,#fff)),0 0 0 2px rgba(229,50,45,.55)}100%{box-shadow:0 0 0 2px var(--card,var(--bg,#fff)),0 0 0 9px rgba(229,50,45,0)}}

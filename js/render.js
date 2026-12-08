@@ -190,7 +190,7 @@ const Render = {
       return `
         <div class="card project-card" onclick="openProjectModal(${idx})" style="display:flex;flex-direction:column;gap:0.6rem;cursor:pointer;">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;">
-            <div class="project-card-titlewrap">${iconHTML}<div class="card-title">${p.title}</div></div>
+            <div class="project-card-titlewrap">${iconHTML}<div class="card-title"${p.newKey ? ` data-new="${p.newKey}"` : ''}>${p.title}</div></div>
             <span style="color:var(--muted);font-size:0.78rem;white-space:nowrap;flex-shrink:0;">${p.date}</span>
           </div>
           ${ogImageHTML}
@@ -201,6 +201,7 @@ const Render = {
         </div>`;
     }).join('');
     initCmShelves(grid);
+    if (window.NEWDOTS) window.NEWDOTS.paint(grid);
   },
 
   artPractice() {
@@ -821,7 +822,7 @@ function shelfCardHTML(p, idx) {
   return `
     <div class="card project-card project-card--wide" onclick="openProjectModal(${idx})" style="display:flex;flex-direction:column;gap:0.6rem;cursor:pointer;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;">
-        <div class="project-card-titlewrap">${iconHTML}<div class="card-title">${p.title}</div></div>
+        <div class="project-card-titlewrap">${iconHTML}<div class="card-title"${p.newKey ? ` data-new="${p.newKey}"` : ''}>${p.title}</div></div>
         <span style="color:var(--muted);font-size:0.78rem;white-space:nowrap;flex-shrink:0;">${p.date}</span>
       </div>
       ${p.bullets && p.bullets[0] ? `<div class="card-desc">${p.bullets[0]}</div>` : ''}
@@ -976,8 +977,8 @@ function openProjectModal(index, opts) {
   const techPills = p.tech.map(t => `<span class="skill-pill" style="font-size:0.75rem;padding:0.2rem 0.6rem;">${t}</span>`).join('');
   const linksHTML = (p.links || []).filter(l => l.url).map(l =>
     `<a href="${l.url}" target="_blank" class="course-link-pill">${l.label} ↗</a>`).join('');
-  const bulletsHTML = (p.bullets || []).map(bul =>
-    `<li style="color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:0.35rem;">${bul}</li>`).join('');
+  const bulletsHTML = (p.bullets || []).map((bul, bi) =>
+    `<li style="color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:0.35rem;"${p.newKey && (p.newBullets || []).includes(bi) ? ` data-new="${p.newKey}"` : ''}>${bul}</li>`).join('');
   const infoHTML = (p.info || []).map(s =>
     `<p style="color:var(--muted);font-size:1rem;line-height:1.7;margin:0.4rem 0;">${s}</p>`).join('');
   const videosHTML = (p.videos || []).map(videoFacadeHTML).join('');
@@ -997,6 +998,13 @@ function openProjectModal(index, opts) {
     ${linksHTML ? `<div class="course-modal-section"><h3>Links</h3><div class="course-links-row">${linksHTML}</div></div>` : ''}
     ${infoHTML  ? `<div class="course-modal-section"><h3>Additional Information</h3>${infoHTML}</div>` : ''}
     ${videosHTML ? `<div class="course-modal-section"><h3>Videos</h3><div class="course-videos-grid">${videosHTML}</div></div>` : ''}`;
+
+  /* "new" dots (js/newdots.js): shown in this modal, then remembered as seen so the card's dot goes */
+  if (window.NEWDOTS && p.newKey) {
+    window.NEWDOTS.paint(body);
+    window.NEWDOTS.seen(p.newKey);
+    document.querySelectorAll('.project-card [data-new]').forEach(el => window.NEWDOTS.paint(el.parentNode));
+  }
 
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';

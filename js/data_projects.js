@@ -53,6 +53,8 @@ const DATA_PROJECTS = [
   {
     title:   "Interactive Course Materials",
     type:    "courseMaterials",
+    newKey:  "course-levels",   /* red "new" dot (js/newdots.js) on the card and on the bullets below */
+    newBullets: [4],
     icon:    "InteractiveCourses_icon.svg",
     tech:    ["HTML", "CSS", "JavaScript", "Python", "Claude AI"],
     date:    "September 2026",
@@ -61,6 +63,7 @@ const DATA_PROJECTS = [
       "Each topic has live demos, step-by-step code tracers or circuit simulations, games, practice drills and quizzes.",
       "Read as slides or as a book: a contents sidebar of chapters, topics and sub-topics beside one scrolling chapter.",
       "English and Bengali, light and dark themes, saved reading progress, and a feedback and rating form for students.",
+      "Three learning levels in every course: Beginner keeps the essentials, Intermediate follows the course syllabus, and Expert adds in-depth slides beyond it.",
       "Free to open on any device — no sign-in, no installation.",
     ],
     institutions: [
