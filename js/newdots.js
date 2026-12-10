@@ -8,7 +8,7 @@
    Opening that project counts as seen; remembered in this browser.
 ================================================================ */
 (function () {
-  var NEWS = { 'course-levels': '2027-03-08' };
+  var NEWS = { 'course-levels': '2027-03-08', 'dp2-online': '2027-03-10' };
   var K = 'portfolio-new-seen';
   function seen() { try { return JSON.parse(localStorage.getItem(K) || '[]') || []; } catch (e) { return []; } }
   function isNew(k) {

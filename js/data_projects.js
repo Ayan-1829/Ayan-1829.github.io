@@ -126,6 +126,16 @@ const DATA_PROJECTS = [
             url:         "https://ayan-1829.github.io/CSE-315-Artificial-Intelligence/",
           },
           {
+            code:        "CSE 320",
+            title:       "Design Project II",
+            count:       "9 topics",
+            description: "System architecture, Git and GitHub, Tailwind CSS, Vue.js, Django ORM and Supabase, REST APIs with Postman and staging deployment, building the CampusCare project from CSE 308.",
+            logo:        "images/courses/DesignProject_logo.svg",
+            preview:     "images/courses/CSE-320_preview.webp",
+            url:         "https://ayan-1829.github.io/CSE-320-Design-Project-II/",
+            newKey:      "dp2-online",   /* red "new" dot until the visitor opens the course list */
+          },
+          {
             code:        "Thesis",
             title:       "Undergraduate Research Guide",
             count:       "24 chapters",

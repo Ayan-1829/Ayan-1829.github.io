@@ -804,7 +804,7 @@ function shelfCardHTML(p, idx) {
           <img src="${c.logo}" alt="" class="cm-mini-logo" loading="lazy"/>
           <span class="cm-mini-text">
             ${c.code ? `<span class="cm-mini-code">${c.code}</span>` : ''}
-            <span class="cm-mini-title">${c.title}</span>
+            <span class="cm-mini-title"${c.newKey ? ` data-new="${c.newKey}"` : ''}>${c.title}</span>
             ${c.subtitle ? `<span class="cm-mini-sub">${c.subtitle}</span>` : ''}
             ${c.count ? `<span class="cm-mini-count">${c.count}</span>` : ''}
           </span>
@@ -845,7 +845,7 @@ function shelfModalHTML(p) {
             <img src="${c.logo}" alt="" class="cm-mini-logo"/>
             <div>
               ${kicker ? `<div class="cm-mini-code">${kicker}</div>` : ''}
-              <div class="cm-card-title">${c.title}</div>
+              <div class="cm-card-title"${c.newKey ? ` data-new="${c.newKey}"` : ''}>${c.title}</div>
               ${c.subtitle ? `<div class="cm-mini-sub">${c.subtitle}</div>` : ''}
             </div>
           </div>
@@ -1000,6 +1000,13 @@ function openProjectModal(index, opts) {
     ${videosHTML ? `<div class="course-modal-section"><h3>Videos</h3><div class="course-videos-grid">${videosHTML}</div></div>` : ''}`;
 
   /* "new" dots (js/newdots.js): shown in this modal, then remembered as seen so the card's dot goes */
+  /* a course card can carry its own newKey (e.g. a course that just went online); opening the list counts as seen */
+  const courseKeys = isShelf ? shelfGroups(p).flatMap(g => g.items.map(c => c.newKey)).filter(Boolean) : [];
+  if (window.NEWDOTS && courseKeys.length) {
+    window.NEWDOTS.paint(body);
+    courseKeys.forEach(k => window.NEWDOTS.seen(k));
+    if (!p.newKey) document.querySelectorAll('.project-card [data-new]').forEach(el => window.NEWDOTS.paint(el.parentNode));
+  }
   if (window.NEWDOTS && p.newKey) {
     window.NEWDOTS.paint(body);
     window.NEWDOTS.seen(p.newKey);
