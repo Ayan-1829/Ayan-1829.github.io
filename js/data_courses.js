@@ -4,7 +4,10 @@
 
    Each topic: { name, links: [{label,url}] | null, video: {title,url} | null }
    Each course: { code, title, credits, semesters[], emoji, description,
-                  topics[], links[], videos[] }
+                  topics[], links[], videos[], poster? }
+
+   `poster` (optional): { image, width, height, note, alt } — the poster
+   template shown under "Poster Presentation" in the course pop-up.
 
    `semesters` is an ARRAY — list every semester the course was taught,
    e.g. semesters: ["Fall 2025", "Summer 2026"]. Each one renders as its
@@ -180,6 +183,12 @@ const DATA_COURSES = [
           { name: "Develop UML Class Diagram for the Given Project",                          links: [ { label: "Class Notation", url: "https://ayan-1829.github.io/CSE-308-Design-Project-I/topics/08-uml-class-diagrams.html#n=5" }, { label: "Relationships", url: "https://ayan-1829.github.io/CSE-308-Design-Project-I/topics/08-uml-class-diagrams.html#n=8" }, { label: "Generalization & Interfaces", url: "https://ayan-1829.github.io/CSE-308-Design-Project-I/topics/08-uml-class-diagrams.html#n=16" }, { label: "ATM Class Diagram", url: "https://ayan-1829.github.io/CSE-308-Design-Project-I/topics/08-uml-class-diagrams.html#n=25" } ], video: null },
           { name: "UI/UX Foundations & Figma Wireframing",                                    links: [ { label: "Usability Heuristics", url: "https://ayan-1829.github.io/CSE-308-Design-Project-I/topics/09-ui-ux-foundations-and-figma-wireframing.html#n=6" }, { label: "Accessibility", url: "https://ayan-1829.github.io/CSE-308-Design-Project-I/topics/09-ui-ux-foundations-and-figma-wireframing.html#n=10" }, { label: "Wireframing", url: "https://ayan-1829.github.io/CSE-308-Design-Project-I/topics/09-ui-ux-foundations-and-figma-wireframing.html#n=13" }, { label: "Figma Essentials", url: "https://ayan-1829.github.io/CSE-308-Design-Project-I/topics/09-ui-ux-foundations-and-figma-wireframing.html#n=17" } ], video: null },
         ],
+        poster: {
+          image: "images/courses/CSE-308_poster_template.png",
+          width: 1314, height: 1590,
+          note:  "Follow this layout for the final poster. Size: 48 in high × 36 in wide.",
+          alt:   "Poster template. Top: title and student info. Left column: abstract, problem domain, motivation and objectives, literature review table. Methodology: prototype (UI/UX) design, SRS, UML use case, SDLC table, UML sequence and communication, DFD, UML class diagram. Bottom: social impact, conclusion, references in IEEE format.",
+        },
         links: [
           { label: "Interactive Slides",   url: "https://ayan-1829.github.io/CSE-308-Design-Project-I/" },
           { label: "Worked Project",       url: "https://ayan-1829.github.io/CSE-308-Design-Project-I/topics/00-worked-project-campuscare.html" },

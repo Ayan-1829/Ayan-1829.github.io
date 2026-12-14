@@ -623,6 +623,11 @@ body.art-mode .course-modal-title { font-family: var(--font-hand); font-size: 2r
 .course-link-pill { display: inline-block; padding: 0.5rem 1.1rem; border-radius: 50px; background: var(--card); border: 1px solid var(--accent); color: var(--accent); font-size: 0.82rem; text-decoration: none; letter-spacing: 0.05em; transition: background 0.2s, color 0.2s; }
 .course-link-pill:hover { background: var(--accent); color: var(--bg); }
 
+.course-poster-note { font-size: 1rem; color: var(--text); margin-bottom: 1rem; }
+.course-poster { display: block; max-width: 520px; margin-bottom: 1rem; border: 1px solid var(--border); background: #fff; transition: border-color 0.2s; }
+.course-poster:hover { border-color: var(--accent); }
+.course-poster img { display: block; width: 100%; height: auto; }
+
 .course-videos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
 .course-video-wrap iframe { width: 100%; aspect-ratio: 16/9; border-radius: 8px; border: 1px solid var(--border); display: block; }
 .course-video-title { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }

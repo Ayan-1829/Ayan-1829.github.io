@@ -485,6 +485,11 @@ function openCourseModal(index, opts) {
 
   const linksHTML  = (course.links  || []).filter(l => l.url).map(l => `<a href="${l.url}" target="_blank" class="course-link-pill">${l.label} ↗</a>`).join('');
   const videosHTML = (course.videos || []).map(videoFacadeHTML).join('');
+  const po = course.poster;
+  const posterHTML = po ? `
+    <p class="course-poster-note">${po.note}</p>
+    <a href="${po.image}" target="_blank" class="course-poster" title="Open the template full size"><img src="${po.image}" alt="${po.alt}" width="${po.width}" height="${po.height}"/></a>
+    <div class="course-links-row"><a href="${po.image}" download class="course-link-pill">Download Template ↓</a></div>` : '';
 
   header.innerHTML = `
     <span class="course-modal-emoji">${course.emoji || '📘'}</span>
@@ -495,6 +500,7 @@ function openCourseModal(index, opts) {
 
   body.innerHTML = `
     ${topicsHTML ? `<div class="course-modal-section"><h3>Topics Covered</h3><ul class="course-topics-list">${topicsHTML}</ul></div>` : ''}
+    ${posterHTML ? `<div class="course-modal-section"><h3>Poster Presentation</h3>${posterHTML}</div>` : ''}
     ${linksHTML  ? `<div class="course-modal-section"><h3>Course Resources</h3><div class="course-links-row">${linksHTML}</div></div>` : ''}
     ${videosHTML ? `<div class="course-modal-section"><h3>Video Lectures</h3><div class="course-videos-grid">${videosHTML}</div></div>` : ''}`;
 
